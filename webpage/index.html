@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VC-Dashboard Maker — 100% Offline Business Intelligence &amp; Dashboard Studio</title>
+  <meta name="description" content="VC-Dashboard Maker is a 100% offline-first Windows desktop Business Intelligence & Dashboard Design Studio with 60+ visualizations, offline vector maps, SQLite WASM, and standalone HTML/PDF/PPTX exports." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.svg" alt="VC-Dashboard Maker Logo" />
+        <div>
+          <div class="brand-title">VC-Dashboard Maker</div>
+          <div class="brand-sub">Offline BI Studio</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features &amp; Flexibilities</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#creator">Creator</a>
+      </nav>
+
+      <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        Download v1.0.0
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge">
+          <span>●</span>
+          <span>100% Offline-First · Zero Cloud · Zero Telemetry · Windows 10 &amp; 11</span>
+        </div>
+
+        <h1>Design Executive Dashboards.<br />100% Offline. Zero Limits.</h1>
+
+        <p class="lead">
+          Import CSV, Excel, JSON, SQLite, Parquet, or GeoJSON. Transform data, run local SQL queries,
+          auto-generate smart dashboards, and publish standalone interactive HTML, PDF, and PowerPoint decks —
+          all from your local Windows workstation.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            ⬇ Download Windows Installer (.exe)
+          </a>
+          <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            📦 Portable Build (.exe)
+          </a>
+          <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            ★ View on GitHub
+          </a>
+        </div>
+
+        <div class="hero-showcase">
+          <img src="screenshots/02-dashboard-designer.png" alt="VC-Dashboard Maker Three-Panel Drag-and-Drop Designer" />
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-num">60+</div>
+            <div class="metric-label">Charts, KPIs, Tables &amp; Offline Maps</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">11+</div>
+            <div class="metric-label">Local File Formats Supported</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">15</div>
+            <div class="metric-label">Built-In Industry Templates</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">100%</div>
+            <div class="metric-label">Offline &amp; Private Execution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Interactive Walkthrough</div>
+          <h2>How VC-Dashboard Maker Works</h2>
+          <p>Click any stage below to see the actual desktop studio in action from raw data import to offline publishing.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="step-list">
+            <button class="step-btn active" data-step="0">
+              <div class="step-num">Step 01 · Launch &amp; Import</div>
+              <h3>Home Hub &amp; Universal Data Import</h3>
+              <p>Load CSV, XLSX, JSON, SQLite, Parquet, or GeoJSON with automatic type &amp; quality profiling.</p>
+            </button>
+            <button class="step-btn" data-step="1">
+              <div class="step-num">Step 02 · Shape &amp; Compute</div>
+              <h3>Data Studio &amp; AST Formula Engine</h3>
+              <p>Clean nulls, join/append tables, pivot data, and write calculated columns safely.</p>
+            </button>
+            <button class="step-btn" data-step="2">
+              <div class="step-num">Step 03 · Query Locally</div>
+              <h3>SQLite WASM Query Studio</h3>
+              <p>Run full SQL queries across imported datasets directly in-memory with zero server setup.</p>
+            </button>
+            <button class="step-btn" data-step="3">
+              <div class="step-num">Step 04 · Design Canvas</div>
+              <h3>3-Panel Drag-and-Drop Designer</h3>
+              <p>Snap-to-grid layout, multi-page tabs, undo/redo, cross-filtering, and live property editing.</p>
+            </button>
+            <button class="step-btn" data-step="4">
+              <div class="step-num">Step 05 · Smart Intelligence</div>
+              <h3>AI-Free Smart Generator &amp; Templates</h3>
+              <p>Auto-detects Sales, Finance, HR, or Geo columns and builds dashboards offline.</p>
+            </button>
+            <button class="step-btn" data-step="5">
+              <div class="step-num">Step 06 · Publish Offline</div>
+              <h3>Standalone HTML, PDF &amp; PPTX Export</h3>
+              <p>Share interactive single-file HTML5 dashboards that open in any browser without internet.</p>
+            </button>
+          </div>
+
+          <div class="step-preview">
+            <img id="step-preview-img" src="screenshots/01-home-hub.png" alt="VC-Dashboard Maker Step Preview" />
+            <div id="step-preview-caption" class="step-caption">
+              Start from the unified Home Hub: inspect loaded local datasets, quality scores, and recent .vcdash projects — zero login required.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features & Flexibilities -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Features &amp; Flexibilities</div>
+          <h2>Built Like an Enterprise BI Suite, Owned 100% by You</h2>
+          <p>Every visualization, map boundary, SQL engine, and export pipeline is packaged inside the desktop app.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-tag">Visual Designer</span>
+            <h3>Flexible Canvas &amp; Layout Modes</h3>
+            <p>Supports Freeform, Grid, Responsive, Fixed-size, Auto-arranged, and Multi-column layouts with snap-to-grid, grouping, locking, and z-index control.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Apache ECharts</span>
+            <h3>34+ Basic &amp; Advanced Charts</h3>
+            <p>Bar, Line, Area, Donut, Waterfall, Treemap, Sunburst, Heatmap, Boxplot, Violin, Candlestick, Sankey, Chord, Network, Regression, and Forecasting.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Offline Geo</span>
+            <h3>Bundled Vector Maps &amp; Shapefiles</h3>
+            <p>Leaflet powered by locally bundled world vector boundaries (countries-110m.json). Supports Choropleth, Bubble, Heat, Cluster, Route, and GeoJSON/SHP imports.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Data Studio</span>
+            <h3>Universal Import &amp; Transformation</h3>
+            <p>11+ formats including CSV, Excel, XML, SQLite, and Parquet. Deduplicate, filter, sort, join, append, pivot, and unpivot without external tools.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Formulas &amp; SQL</span>
+            <h3>Safe Formula &amp; SQLite WASM Engine</h3>
+            <p>AST-validated formulas (RUNNING_TOTAL, MOVING_AVG, YOY_GROWTH, PCT_OF_TOTAL) plus a full local SQL Query Studio.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Interactivity</span>
+            <h3>Cross-Filtering &amp; Presentation Mode</h3>
+            <p>Click any chart segment to filter linked widgets, configure drill-through pages, or launch full-screen Presentation Mode with auto-rotation.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Themes &amp; Templates</span>
+            <h3>8+ Built-In Themes &amp; 15 Templates</h3>
+            <p>Switch between Modern Dark, Corporate Blue, Executive, High Contrast, or craft custom JSON themes and save reusable templates.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-tag">Export Center</span>
+            <h3>Self-Contained Offline Publishing</h3>
+            <p>Export standalone interactive HTML5 bundles, multi-size PDFs, PNG/JPEG snapshots, PowerPoint (.pptx), Excel (.xlsx), and .vcdash project files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Product Gallery</div>
+          <h2>Real Application Screenshots</h2>
+          <p>Captured directly from the production VC-Dashboard Maker desktop build. Click any screen to inspect full-size.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="screenshots/01-home-hub.png" alt="Home Hub" />
+            <div class="gallery-meta">
+              <h4>Home Hub &amp; Workspace Overview</h4>
+              <p>Quick-launch datasets, recent .vcdash projects, and offline status.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="screenshots/02-dashboard-designer.png" alt="Dashboard Designer" />
+            <div class="gallery-meta">
+              <h4>Three-Panel Dashboard Designer</h4>
+              <p>60+ widget palette, interactive ECharts canvas, and live property inspector.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="screenshots/03-offline-geo-map.png" alt="Offline Geo Map" />
+            <div class="gallery-meta">
+              <h4>Offline Vector Map Analytics</h4>
+              <p>Zero online tile servers — bundled TopoJSON/GeoJSON spatial visualization.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="screenshots/04-data-studio.png" alt="Data Studio" />
+            <div class="gallery-meta">
+              <h4>Data Transformation &amp; Formula Studio</h4>
+              <p>Clean, join, pivot, and add validated calculated metrics.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="screenshots/05-sql-studio.png" alt="SQL Studio" />
+            <div class="gallery-meta">
+              <h4>Local SQLite WASM Query Studio</h4>
+              <p>Schema explorer, query execution timing, saved queries, and CSV export.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="screenshots/06-templates-smart-gen.png" alt="Templates and Smart Generator" />
+            <div class="gallery-meta">
+              <h4>AI-Free Smart Generator &amp; Templates</h4>
+              <p>Rule-based domain detection + 15 ready-to-use industry templates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <div class="section-kicker">Windows 10 &amp; 11 · 64-Bit</div>
+            <h2 style="font-size: 30px; margin-bottom: 12px;">Download VC-Dashboard Maker</h2>
+            <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">
+              Install once and run completely offline forever. No account, no license key, and no external runtime downloads required.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Go to GitHub Releases
+              </a>
+              <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Clone Source Repo
+              </a>
+            </div>
+          </div>
+
+          <div class="download-list">
+            <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="dl-card">
+              <div>
+                <div class="dl-title">VC-Dashboard Maker-Setup-1.0.0-x64.exe</div>
+                <div class="dl-sub">Windows NSIS Installer · Desktop &amp; Start Menu Shortcuts</div>
+              </div>
+              <span style="color: var(--cyan); font-weight: 700;">⬇ .EXE</span>
+            </a>
+            <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="dl-card">
+              <div>
+                <div class="dl-title">VC-Dashboard Maker-Portable-1.0.0-x64.exe</div>
+                <div class="dl-sub">Standalone Portable Build · Run from USB or Any Folder</div>
+              </div>
+              <span style="color: var(--cyan); font-weight: 700;">⬇ .EXE</span>
+            </a>
+            <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="dl-card">
+              <div>
+                <div class="dl-title">Full Source Code (Electron + React + TS)</div>
+                <div class="dl-sub">github.com/venkateshcreations/VC-Dashboard-Maker</div>
+              </div>
+              <span style="color: #a5b4fc; font-weight: 700;">GitHub →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Creator Section -->
+        <div id="creator" class="creator-card">
+          <div class="creator-info">
+            <img src="assets/logo.svg" alt="Venkatesh Ammireddh" />
+            <div>
+              <div class="section-kicker" style="margin-bottom: 2px;">Creator &amp; Design Architect</div>
+              <h3 style="font-size: 20px;">Venkatesh Ammireddh</h3>
+              <div class="creator-role">Creative UX Director · AI-Native UX Architect · Design Director</div>
+              <div class="creator-sub">Crafted for high-craft local-first Business Intelligence &amp; Data Storytelling.</div>
+            </div>
+          </div>
+          <a href="https://venkateshcreations.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Visit Portfolio &amp; Contact →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 VC-Dashboard Maker · Designed by <strong>Venkatesh Ammireddh</strong> ·
+      <a href="https://venkateshcreations.github.io/portfolio/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: none;">
+        venkateshcreations.github.io/portfolio
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close preview">×</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Expanded application screenshot" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
