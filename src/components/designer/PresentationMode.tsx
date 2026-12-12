@@ -54,15 +54,25 @@ export const PresentationMode: React.FC = () => {
     allThemes.find((t) => t.id === project.themeId) ||
     getThemeById(project.themeId, project.customTheme);
 
+  const pageW = page.width ?? project.canvasWidth;
+  const pageH = page.height ?? project.canvasHeight;
+
   return (
     <div
       className="fixed inset-0 z-50 flex flex-col overflow-hidden"
-      style={{ backgroundColor: theme.canvasBg, color: theme.textColor, fontFamily: theme.fontFamily }}
+      style={{
+        background: page.backgroundGradient || page.backgroundColor || theme.canvasBg,
+        color: theme.textColor,
+        fontFamily: theme.fontFamily,
+      }}
     >
       <div className="h-12 px-6 flex items-center justify-between border-b border-white/10 shrink-0">
-        <div>
+        <div className="flex items-center gap-3">
+          {project.logoDataUrl && (
+            <img src={project.logoDataUrl} alt="Logo" className="h-7 w-auto object-contain rounded" />
+          )}
           <span className="font-bold text-base">{project.headerTitle || project.name}</span>
-          <span className="ml-3 text-xs opacity-70">{page.name}</span>
+          <span className="text-xs opacity-70">{page.name}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -109,7 +119,7 @@ export const PresentationMode: React.FC = () => {
       <div className="flex-1 overflow-auto p-6 flex justify-center">
         <div
           className="relative"
-          style={{ width: project.canvasWidth, height: project.canvasHeight }}
+          style={{ width: pageW, height: pageH }}
         >
           {page.widgets.map((w) => (
             <div

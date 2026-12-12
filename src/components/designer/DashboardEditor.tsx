@@ -10,6 +10,8 @@ export const DashboardEditor: React.FC = () => {
   const addWidget = useAppStore((s) => s.addWidget);
   const projects = useAppStore((s) => s.projects);
   const activeProjectId = useAppStore((s) => s.activeProjectId);
+  const paletteOpen = useAppStore((s) => s.paletteOpen);
+  const propertiesOpen = useAppStore((s) => s.propertiesOpen);
 
   const project = projects.find((p) => p.id === activeProjectId);
   const page = project?.pages.find((pg) => pg.id === project.activePageId);
@@ -48,9 +50,9 @@ export const DashboardEditor: React.FC = () => {
 
   return (
     <div className="flex-1 flex min-h-0 overflow-hidden">
-      <WidgetPalette onAddWidget={handleAddFromPalette} />
+      {paletteOpen && <WidgetPalette onAddWidget={handleAddFromPalette} />}
       <CanvasWorkspace />
-      <PropertiesPanel />
+      {propertiesOpen && <PropertiesPanel />}
     </div>
   );
 };

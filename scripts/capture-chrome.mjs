@@ -157,5 +157,9 @@ await capture('07-export-center.png');
 ws.close();
 chrome.kill();
 server.close();
-fs.rmSync(userDataDir, { recursive: true, force: true });
+try {
+  fs.rmSync(userDataDir, { recursive: true, force: true });
+} catch {
+  // ignore locked chrome profile files on Windows
+}
 console.log('All screenshots captured successfully!');

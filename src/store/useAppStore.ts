@@ -267,11 +267,20 @@ interface AppState {
   showAboutModal: boolean;
   zoom: number;
   lastSavedAt: string | null;
+  sidebarCollapsed: boolean;
+  paletteOpen: boolean;
+  propertiesOpen: boolean;
+  showRulers: boolean;
 
   setActiveNav: (nav: NavSection) => void;
   setShowAboutModal: (open: boolean) => void;
   setPresentationMode: (active: boolean) => void;
   setZoom: (zoom: number) => void;
+  toggleSidebar: () => void;
+  togglePalette: () => void;
+  toggleProperties: () => void;
+  toggleRulers: () => void;
+  setFocusCanvas: (focus: boolean) => void;
 
   // Datasets
   addDatasets: (newDatasets: Dataset[]) => void;
@@ -360,13 +369,31 @@ export const useAppStore = create<AppState>((set, get) => ({
   settings: loadSettings(),
   isPresentationMode: false,
   showAboutModal: false,
-  zoom: 1,
+  zoom: 0.85,
   lastSavedAt: null,
+  sidebarCollapsed: false,
+  paletteOpen: true,
+  propertiesOpen: true,
+  showRulers: true,
 
-  setActiveNav: (activeNav) => set({ activeNav }),
+  setActiveNav: (activeNav) =>
+    set((state) => ({
+      activeNav,
+      sidebarCollapsed: activeNav === 'editor' ? true : state.sidebarCollapsed,
+    })),
   setShowAboutModal: (showAboutModal) => set({ showAboutModal }),
   setPresentationMode: (isPresentationMode) => set({ isPresentationMode }),
-  setZoom: (zoom) => set({ zoom: Math.max(0.4, Math.min(1.6, zoom)) }),
+  setZoom: (zoom) => set({ zoom: Math.max(0.3, Math.min(1.6, zoom)) }),
+  toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+  togglePalette: () => set((s) => ({ paletteOpen: !s.paletteOpen })),
+  toggleProperties: () => set((s) => ({ propertiesOpen: !s.propertiesOpen })),
+  toggleRulers: () => set((s) => ({ showRulers: !s.showRulers })),
+  setFocusCanvas: (focus) =>
+    set({
+      sidebarCollapsed: focus,
+      paletteOpen: !focus,
+      propertiesOpen: !focus,
+    }),
 
   addDatasets: (newDatasets) =>
     set((state) => ({

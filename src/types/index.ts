@@ -182,6 +182,10 @@ export interface DashboardPage {
   id: string;
   name: string;
   widgets: WidgetConfig[];
+  width?: number;
+  height?: number;
+  backgroundColor?: string;
+  backgroundGradient?: string;
 }
 
 export interface DashboardTheme {
