@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VC-Dashboard Maker — 100% Offline Business Intelligence &amp; Dashboard Studio</title>
-  <meta name="description" content="VC-Dashboard Maker is a 100% offline-first Windows desktop Business Intelligence & Dashboard Design Studio with 60+ visualizations, offline vector maps, SQLite WASM, and standalone HTML/PDF/PPTX exports." />
+  <meta name="description" content="VC-Dashboard Maker is a 100% offline-first Windows desktop Business Intelligence & Dashboard Design Studio with floating panels, smart rulers, 60+ visualizations, offline vector maps, SQLite WASM, and standalone HTML/PDF/PPTX exports." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,16 +23,22 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#flexibility">UX Flexibility</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#features">Features &amp; Flexibilities</a>
-        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Capabilities</a>
+        <a href="#screenshots">Gallery</a>
         <a href="#download">Download</a>
-        <a href="#creator">Creator</a>
       </nav>
 
-      <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-        Download v1.0.0
-      </a>
+      <div class="nav-actions">
+        <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Download v1.0.0
+        </a>
+      </div>
     </div>
   </header>
 
@@ -37,39 +46,50 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="pill-badge">
-          <span>●</span>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
           <span>100% Offline-First · Zero Cloud · Zero Telemetry · Windows 10 &amp; 11</span>
         </div>
 
-        <h1>Design Executive Dashboards.<br />100% Offline. Zero Limits.</h1>
+        <h1>
+          Design Executive Dashboards.<br />
+          <span class="gradient-text">100% Offline. Zero Limits.</span>
+        </h1>
 
         <p class="lead">
           Import CSV, Excel, JSON, SQLite, Parquet, or GeoJSON. Transform data, run local SQL queries,
-          auto-generate smart dashboards, and publish standalone interactive HTML, PDF, and PowerPoint decks —
-          all from your local Windows workstation.
+          undock floating toolbars across a precision-ruled canvas, and publish standalone interactive HTML, PDF, and PowerPoint decks.
         </p>
 
         <div class="hero-actions">
           <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            ⬇ Download Windows Installer (.exe)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Windows Installer (.exe)</span>
           </a>
           <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            📦 Portable Build (.exe)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span>Portable Build (.exe)</span>
           </a>
-          <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            ★ View on GitHub
+          <a href="#flexibility" class="btn btn-secondary">
+            <span>Explore UX Flexibility</span>
           </a>
         </div>
 
-        <div class="hero-showcase">
-          <img src="screenshots/00-hero-showcase.png" alt="VC-Dashboard Maker Focus Canvas & Smart Rulers" />
+        <div class="app-frame reveal">
+          <div class="app-frame-inner">
+            <div class="app-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-title">VC-Dashboard Maker · Focus Canvas · 1200×840px</div>
+              <div class="chrome-title" style="color: var(--emerald);">● OFFLINE ENGINE</div>
+            </div>
+            <img src="screenshots/00-hero-showcase.png" alt="VC-Dashboard Maker Focus Canvas & Smart Rulers" />
+          </div>
         </div>
 
-        <div class="metrics-strip">
+        <div class="metrics-strip reveal">
           <div class="metric-box">
             <div class="metric-num">60+</div>
-            <div class="metric-label">Charts, KPIs, Tables &amp; Offline Maps</div>
+            <div class="metric-label">Charts, KPIs, Tables &amp; Maps</div>
           </div>
           <div class="metric-box">
             <div class="metric-num">11+</div>
@@ -80,8 +100,72 @@
             <div class="metric-label">Built-In Industry Templates</div>
           </div>
           <div class="metric-box">
-            <div class="metric-num">100%</div>
-            <div class="metric-label">Offline &amp; Private Execution</div>
+            <div class="metric-num">0 ms</div>
+            <div class="metric-label">Cloud Latency · 100% Local</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergonomic UX & Workspace Flexibility (Bento Grid) -->
+    <section id="flexibility" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Ergonomic UX &amp; Workspace Flexibility</div>
+          <h2>Designed Around Your Canvas.<br />Expand, Collapse &amp; Float Anything.</h2>
+          <p>Built by a Design Director to eliminate cramped sidebars and clipped charts on any screen size.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-hero reveal">
+            <div class="bento-img-wrap">
+              <img src="screenshots/08-floating-panels.png" alt="Floating Widget Library, Floating Control Panel, Collapsed Rail, and Smart Rulers" />
+            </div>
+            <div>
+              <div class="section-kicker" style="margin-bottom: 6px;">Adaptive Studio Layout</div>
+              <h3 style="font-size: 24px; line-height: 1.2;">Total Freedom Over Your Workspace</h3>
+              <p style="margin-top: 10px;">
+                Maximize your design canvas instantly without sacrificing quick access to 60+ widgets or deep property controls.
+              </p>
+              <ul class="ux-checklist">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Auto-Collapsing Side Rail:</strong> Shrinks to a sleek 56px icon rail in Designer mode, freeing 168px instantly.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Undockable Floating Panels:</strong> Drag the Widget Library or Control Panel anywhere over the canvas, or pin them back in one click.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Focus Canvas &amp; Fit Zoom:</strong> Hide all sidebars and auto-scale 1200px–4K pages cleanly to your viewport.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/><path d="m4.5 13.5 2 2"/></svg>
+            </div>
+            <h3>Smart Rulers &amp; Magnetic Snap</h3>
+            <p>Live horizontal &amp; vertical pixel rulers, cyan alignment snap lines, and a real-time X/Y/W/H coordinate HUD for pixel-accurate layouts.</p>
+          </div>
+
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </div>
+            <h3>Page Size &amp; Gradient Studio</h3>
+            <p>Switch between HD, Widescreen, Full HD, A4 Landscape/Portrait, Square, or custom pixel dimensions with per-page solid or gradient backgrounds.</p>
+          </div>
+
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h3>Zero-Clipping Presentation Mode</h3>
+            <p>Auto-fit full-screen presentation with unclipped body-mounted hover tooltips, keyboard page navigation, and one-click filter reset.</p>
           </div>
         </div>
       </div>
@@ -90,13 +174,13 @@
     <!-- How It Works -->
     <section id="how-it-works" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">Interactive Walkthrough</div>
-          <h2>How VC-Dashboard Maker Works</h2>
-          <p>Click any stage below to see the actual desktop studio in action from raw data import to offline publishing.</p>
+          <h2>From Raw Data to Executive Deck in Minutes</h2>
+          <p>Select any stage below to preview the actual desktop studio workflow.</p>
         </div>
 
-        <div class="workflow-grid">
+        <div class="workflow-shell reveal">
           <div class="step-list">
             <button class="step-btn active" data-step="0">
               <div class="step-num">Step 01 · Launch &amp; Import</div>
@@ -121,7 +205,7 @@
             <button class="step-btn" data-step="4">
               <div class="step-num">Step 05 · Workspace Flexibility</div>
               <h3>Floating Panels, Collapsible Rail &amp; Rulers</h3>
-              <p>Drag out Widget Library &amp; Control Panels anywhere, collapse the side menu, and use smart rulers.</p>
+              <p>Drag out Widget Library &amp; Control Panels anywhere, collapse the side menu, and align with rulers.</p>
             </button>
             <button class="step-btn" data-step="5">
               <div class="step-num">Step 06 · Smart Intelligence</div>
@@ -145,93 +229,50 @@
       </div>
     </section>
 
-    <!-- Ergonomic UX & Workspace Flexibility -->
-    <section id="flexibility" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Ergonomic UX &amp; Workspace Flexibility</div>
-          <h2>Designed Around Your Canvas — Expand, Collapse &amp; Float Anything</h2>
-          <p>Never feel cramped on a laptop or ultrawide monitor. Every panel adapts to how you design.</p>
-        </div>
-
-        <div class="hero-showcase" style="margin-bottom: 36px;">
-          <img src="screenshots/08-floating-panels.png" alt="Floating Widget Library, Floating Control Panel, Collapsed Rail, and Smart Rulers" />
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <span class="feature-tag">More Canvas Room</span>
-            <h3>Collapsible Side Navigation Rail</h3>
-            <p>Automatically collapses to a sleek 56px icon rail in Designer mode (or toggle anytime), instantly freeing 168px of horizontal space without hiding navigation.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Undockable UI</span>
-            <h3>Floating Widget &amp; Control Panels</h3>
-            <p>Drag the Widget Library or Control Panel straight out onto the canvas and position them anywhere you like — or pin them back to the sidebar in one click.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Precision Layout</span>
-            <h3>Smart Rulers &amp; Magnetic Snap Guides</h3>
-            <p>Live horizontal &amp; vertical pixel rulers, cyan alignment snap lines, and a real-time X/Y/W/H coordinate HUD help you align dashboards with Figma-grade precision.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Zero Clipping</span>
-            <h3>Focus Canvas, Auto-Fit &amp; Page Studio</h3>
-            <p>Click Focus Canvas for distraction-free editing, Fit to auto-scale any page size (HD, 4K, A4, Custom), and customize per-page solid or gradient backgrounds.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features & Flexibilities -->
+    <!-- Core Capabilities -->
     <section id="features" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Features &amp; Flexibilities</div>
-          <h2>Built Like an Enterprise BI Suite, Owned 100% by You</h2>
-          <p>Every visualization, map boundary, SQL engine, and export pipeline is packaged inside the desktop app.</p>
+        <div class="section-header reveal">
+          <div class="section-kicker">Enterprise Capabilities</div>
+          <h2>Everything Included. Zero Subscriptions.</h2>
+          <p>Every visualization, map boundary, SQL engine, and export pipeline runs locally on your machine.</p>
         </div>
 
-        <div class="features-grid">
-          <div class="feature-card">
-            <span class="feature-tag">Visual Designer</span>
-            <h3>Flexible Canvas &amp; Layout Modes</h3>
-            <p>Supports Freeform, Grid, Responsive, Fixed-size, Auto-arranged, and Multi-column layouts with snap-to-grid, grouping, locking, and z-index control.</p>
+        <div class="bento-grid">
+          <div class="bento-card bento-half reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>34+ Basic &amp; Advanced Apache ECharts</h3>
+            <p>Bar, Line, Area, Donut, Waterfall, Treemap, Sunburst, Heatmap, Boxplot, Violin, Candlestick, Sankey, Chord, Network, Regression, and Forecasting — all interactive with cross-filtering.</p>
           </div>
-          <div class="feature-card">
-            <span class="feature-tag">Apache ECharts</span>
-            <h3>34+ Basic &amp; Advanced Charts</h3>
-            <p>Bar, Line, Area, Donut, Waterfall, Treemap, Sunburst, Heatmap, Boxplot, Violin, Candlestick, Sankey, Chord, Network, Regression, and Forecasting.</p>
+          <div class="bento-card bento-half reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <h3>100% Offline Vector Maps &amp; Shapefiles</h3>
+            <p>Leaflet powered by locally bundled world vector boundaries (countries-110m.json). Build Choropleth, Bubble, Heat, Cluster, and Route maps or import your own GeoJSON &amp; Shapefiles.</p>
           </div>
-          <div class="feature-card">
-            <span class="feature-tag">Offline Geo</span>
-            <h3>Bundled Vector Maps &amp; Shapefiles</h3>
-            <p>Leaflet powered by locally bundled world vector boundaries (countries-110m.json). Supports Choropleth, Bubble, Heat, Cluster, Route, and GeoJSON/SHP imports.</p>
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>11+ Formats &amp; Local SQLite WASM</h3>
+            <p>Import CSV, Excel, JSON, XML, SQLite, and Parquet. Transform in Web Workers and query locally with SQL.</p>
           </div>
-          <div class="feature-card">
-            <span class="feature-tag">Data Studio</span>
-            <h3>Universal Import &amp; Transformation</h3>
-            <p>11+ formats including CSV, Excel, XML, SQLite, and Parquet. Deduplicate, filter, sort, join, append, pivot, and unpivot without external tools.</p>
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <h3>AI-Free Smart Generator &amp; 15 Templates</h3>
+            <p>Rule-based offline intelligence detects Sales, Finance, HR, or Geo columns and builds dashboards automatically.</p>
           </div>
-          <div class="feature-card">
-            <span class="feature-tag">Formulas &amp; SQL</span>
-            <h3>Safe Formula &amp; SQLite WASM Engine</h3>
-            <p>AST-validated formulas (RUNNING_TOTAL, MOVING_AVG, YOY_GROWTH, PCT_OF_TOTAL) plus a full local SQL Query Studio.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Interactivity</span>
-            <h3>Cross-Filtering &amp; Presentation Mode</h3>
-            <p>Click any chart segment to filter linked widgets, configure drill-through pages, or launch full-screen Presentation Mode with auto-rotation.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Themes &amp; Templates</span>
-            <h3>8+ Built-In Themes &amp; 15 Templates</h3>
-            <p>Switch between Modern Dark, Corporate Blue, Executive, High Contrast, or craft custom JSON themes and save reusable templates.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-tag">Export Center</span>
-            <h3>Self-Contained Offline Publishing</h3>
-            <p>Export standalone interactive HTML5 bundles, multi-size PDFs, PNG/JPEG snapshots, PowerPoint (.pptx), Excel (.xlsx), and .vcdash project files.</p>
+          <div class="bento-card bento-third reveal">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Standalone HTML, PDF &amp; PPTX</h3>
+            <p>Export self-contained offline HTML5 dashboards, vector PDFs, PNGs, PowerPoint slides, Excel, and .vcdash projects.</p>
           </div>
         </div>
       </div>
@@ -240,77 +281,91 @@
     <!-- Screenshots Gallery -->
     <section id="screenshots" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">Product Gallery</div>
-          <h2>Real Application Screenshots</h2>
-          <p>Captured directly from the production VC-Dashboard Maker desktop build. Click any screen to inspect full-size.</p>
+          <h2>Explore Every Studio Workspace</h2>
+          <p>Captured directly from the production desktop application. Filter by area or click any image to inspect full-size.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-pill active" data-filter="all">All Screens</button>
+          <button class="filter-pill" data-filter="ux">Designer &amp; UX</button>
+          <button class="filter-pill" data-filter="data">Data &amp; SQL</button>
+          <button class="filter-pill" data-filter="maps">Maps &amp; Export</button>
         </div>
 
         <div class="gallery-grid">
-          <div class="gallery-card">
-            <img src="screenshots/01-home-hub.png" alt="Home Hub" />
+          <div class="gallery-card reveal" data-category="ux">
+            <div class="gallery-thumb"><img src="screenshots/00-hero-showcase.png" alt="Focus Canvas" /></div>
+            <div class="gallery-meta">
+              <h4>Focus Canvas &amp; Smart Rulers</h4>
+              <p>Full-width unclipped dashboard view with live pixel rulers and collapsed nav rail.</p>
+            </div>
+          </div>
+          <div class="gallery-card reveal" data-category="ux">
+            <div class="gallery-thumb"><img src="screenshots/08-floating-panels.png" alt="Floating Panels" /></div>
+            <div class="gallery-meta">
+              <h4>Undockable Floating Panels</h4>
+              <p>Drag Widget Library &amp; Control Panel anywhere over the canvas or pin back anytime.</p>
+            </div>
+          </div>
+          <div class="gallery-card reveal" data-category="ux">
+            <div class="gallery-thumb"><img src="screenshots/01-home-hub.png" alt="Home Hub" /></div>
             <div class="gallery-meta">
               <h4>Home Hub &amp; Workspace Overview</h4>
-              <p>Quick-launch datasets, recent .vcdash projects, and offline status.</p>
+              <p>Quick-launch datasets, quality scores, and recent .vcdash projects.</p>
             </div>
           </div>
-          <div class="gallery-card">
-            <img src="screenshots/02-dashboard-designer.png" alt="Dashboard Designer" />
+          <div class="gallery-card reveal" data-category="data">
+            <div class="gallery-thumb"><img src="screenshots/04-data-studio.png" alt="Data Studio" /></div>
             <div class="gallery-meta">
-              <h4>Three-Panel Dashboard Designer</h4>
-              <p>60+ widget palette, interactive ECharts canvas, and live property inspector.</p>
+              <h4>Data Transformation &amp; Formula Studio</h4>
+              <p>Clean, join, pivot, and compute validated calculated metrics safely.</p>
             </div>
           </div>
-          <div class="gallery-card">
-            <img src="screenshots/08-floating-panels.png" alt="Floating Panels and Smart Rulers" />
+          <div class="gallery-card reveal" data-category="data">
+            <div class="gallery-thumb"><img src="screenshots/05-sql-studio.png" alt="SQL Studio" /></div>
             <div class="gallery-meta">
-              <h4>Floating Panels &amp; Collapsed Side Rail</h4>
-              <p>Undock Widget Library &amp; Control Panel anywhere over the canvas with live smart rulers.</p>
+              <h4>Local SQLite WASM Query Studio</h4>
+              <p>Schema explorer, query timing, saved queries, and instant CSV export.</p>
             </div>
           </div>
-          <div class="gallery-card">
-            <img src="screenshots/03-offline-geo-map.png" alt="Offline Geo Map" />
+          <div class="gallery-card reveal" data-category="maps">
+            <div class="gallery-thumb"><img src="screenshots/03-offline-geo-map.png" alt="Offline Geo Map" /></div>
             <div class="gallery-meta">
               <h4>Offline Vector Map Analytics</h4>
               <p>Zero online tile servers — bundled TopoJSON/GeoJSON spatial visualization.</p>
             </div>
           </div>
-          <div class="gallery-card">
-            <img src="screenshots/04-data-studio.png" alt="Data Studio" />
-            <div class="gallery-meta">
-              <h4>Data Transformation &amp; Formula Studio</h4>
-              <p>Clean, join, pivot, and add validated calculated metrics.</p>
-            </div>
-          </div>
-          <div class="gallery-card">
-            <img src="screenshots/05-sql-studio.png" alt="SQL Studio" />
-            <div class="gallery-meta">
-              <h4>Local SQLite WASM Query Studio</h4>
-              <p>Schema explorer, query execution timing, saved queries, and CSV export.</p>
-            </div>
-          </div>
-          <div class="gallery-card">
-            <img src="screenshots/06-templates-smart-gen.png" alt="Templates and Smart Generator" />
+          <div class="gallery-card reveal" data-category="ux">
+            <div class="gallery-thumb"><img src="screenshots/06-templates-smart-gen.png" alt="Templates" /></div>
             <div class="gallery-meta">
               <h4>AI-Free Smart Generator &amp; Templates</h4>
               <p>Rule-based domain detection + 15 ready-to-use industry templates.</p>
+            </div>
+          </div>
+          <div class="gallery-card reveal" data-category="maps">
+            <div class="gallery-thumb"><img src="screenshots/07-export-center.png" alt="Export Center" /></div>
+            <div class="gallery-meta">
+              <h4>Offline Export &amp; Publishing Center</h4>
+              <p>Standalone HTML5, PDF, PNG, JPEG, PPTX, XLSX, CSV, JSON, and .vcdash.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Download Section -->
+    <!-- Download & Creator -->
     <section id="download" class="section">
       <div class="container">
-        <div class="download-box">
+        <div class="download-box reveal">
           <div>
             <div class="section-kicker">Windows 10 &amp; 11 · 64-Bit</div>
-            <h2 style="font-size: 30px; margin-bottom: 12px;">Download VC-Dashboard Maker</h2>
-            <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">
+            <h2 style="font-size: 32px; margin-bottom: 14px;">Download VC-Dashboard Maker</h2>
+            <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 22px;">
               Install once and run completely offline forever. No account, no license key, and no external runtime downloads required.
             </p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
               <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                 Go to GitHub Releases
               </a>
@@ -326,32 +381,32 @@
                 <div class="dl-title">VC-Dashboard Maker-Setup-1.0.0-x64.exe</div>
                 <div class="dl-sub">Windows NSIS Installer · Desktop &amp; Start Menu Shortcuts</div>
               </div>
-              <span style="color: var(--cyan); font-weight: 700;">⬇ .EXE</span>
+              <span class="dl-badge">INSTALLER</span>
             </a>
             <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker/releases" target="_blank" rel="noopener noreferrer" class="dl-card">
               <div>
                 <div class="dl-title">VC-Dashboard Maker-Portable-1.0.0-x64.exe</div>
                 <div class="dl-sub">Standalone Portable Build · Run from USB or Any Folder</div>
               </div>
-              <span style="color: var(--cyan); font-weight: 700;">⬇ .EXE</span>
+              <span class="dl-badge">PORTABLE</span>
             </a>
             <a href="https://github.com/venkateshcreations/VC-Dashboard-Maker" target="_blank" rel="noopener noreferrer" class="dl-card">
               <div>
                 <div class="dl-title">Full Source Code (Electron + React + TS)</div>
                 <div class="dl-sub">github.com/venkateshcreations/VC-Dashboard-Maker</div>
               </div>
-              <span style="color: #a5b4fc; font-weight: 700;">GitHub →</span>
+              <span class="dl-badge" style="color: #a5b4fc; border-color: rgba(165,180,252,0.3);">SOURCE</span>
             </a>
           </div>
         </div>
 
-        <!-- Creator Section -->
-        <div id="creator" class="creator-card">
+        <!-- Creator Spotlight -->
+        <div id="creator" class="creator-card reveal">
           <div class="creator-info">
             <img src="assets/logo.svg" alt="Venkatesh Ammireddy" />
             <div>
               <div class="section-kicker" style="margin-bottom: 2px;">Creator &amp; Design Architect</div>
-              <h3 style="font-size: 20px;">Venkatesh Ammireddy</h3>
+              <h3 style="font-size: 22px;">Venkatesh Ammireddy</h3>
               <div class="creator-role">Creative UX Director · AI-Native UX Architect · Design Director</div>
               <div class="creator-sub">Crafted for high-craft local-first Business Intelligence &amp; Data Storytelling.</div>
             </div>
@@ -375,11 +430,13 @@
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <button id="lightbox-close" class="lightbox-close" aria-label="Close preview">×</button>
+    <button id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close preview">×</button>
+    <button id="lightbox-prev" class="lightbox-btn lightbox-prev" aria-label="Previous image">‹</button>
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="Expanded application screenshot" />
       <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
+    <button id="lightbox-next" class="lightbox-btn lightbox-next" aria-label="Next image">›</button>
   </div>
 
   <script src="app.js"></script>
