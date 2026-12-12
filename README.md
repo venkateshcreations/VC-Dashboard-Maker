@@ -2,7 +2,7 @@
 
 **100% Offline-First Business Intelligence & Dashboard Design Studio for Windows 10 & Windows 11**
 
-> **Creator & Design Architect:** **Venkatesh Ammireddh** (Creative UX Director · AI-Native UX Architect · Design Director)  
+> **Creator & Design Architect:** **Venkatesh Ammireddy** (Creative UX Director · AI-Native UX Architect · Design Director)  
 > **Portfolio:** https://venkateshcreations.github.io/portfolio/
 
 ---

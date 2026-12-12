@@ -2,7 +2,7 @@
   "name": "vc-dashboard-maker",
   "version": "1.0.0",
   "description": "VC-Dashboard Maker — 100% Offline-First Business Intelligence & Dashboard Design Studio",
-  "author": "Venkatesh Ammireddh",
+  "author": "Venkatesh Ammireddy",
   "license": "MIT",
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -55,7 +55,7 @@
   "build": {
     "appId": "com.venkateshcreations.vcdashboardmaker",
     "productName": "VC-Dashboard Maker",
-    "copyright": "Copyright © 2026 Venkatesh Ammireddh",
+    "copyright": "Copyright © 2026 Venkatesh Ammireddy",
     "directories": {
       "output": "release",
       "buildResources": "build"

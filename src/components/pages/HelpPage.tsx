@@ -32,7 +32,7 @@ export const HelpPage: React.FC = () => {
             <div className="text-xs font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
               <Award className="w-4 h-4" /> About VC-Dashboard Maker
             </div>
-            <h2 className="text-lg font-bold text-white mt-0.5">Venkatesh Ammireddh</h2>
+            <h2 className="text-lg font-bold text-white mt-0.5">Venkatesh Ammireddy</h2>
             <p className="text-xs text-slate-300">
               Creative UX Director · AI-Native UX Architect · Design Director
             </p>

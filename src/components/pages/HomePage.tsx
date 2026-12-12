@@ -182,7 +182,7 @@ export const HomePage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-cyan-400" />
           <span>
-            Architected &amp; Designed by <strong className="text-slate-200">Venkatesh Ammireddh</strong> (Creative UX Director · AI-Native UX Architect · Design Director)
+            Architected &amp; Designed by <strong className="text-slate-200">Venkatesh Ammireddy</strong> (Creative UX Director · AI-Native UX Architect · Design Director)
           </span>
         </div>
         <button

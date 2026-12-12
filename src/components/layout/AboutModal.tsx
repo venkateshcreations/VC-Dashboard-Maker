@@ -58,7 +58,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ open, onClose }) => {
               <Award className="w-4 h-4 text-cyan-400" />
               Creator &amp; Design Architect
             </div>
-            <div className="text-base font-bold text-white">Venkatesh Ammireddh</div>
+            <div className="text-base font-bold text-white">Venkatesh Ammireddy</div>
             <div className="text-xs text-slate-300">
               Creative UX Director · AI-Native UX Architect · Design Director
             </div>
