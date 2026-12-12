@@ -16,6 +16,10 @@ const WORKFLOW_STEPS = [
     caption: 'Drag, drop, resize, snap-to-grid, and cross-filter across 60+ ECharts, KPIs, tables, and offline vector maps.',
   },
   {
+    img: 'screenshots/08-floating-panels.png',
+    caption: 'Undock & drag the Widget Library and Control Panel anywhere over the canvas, collapse the side rail, and align with live smart rulers & magnetic snap guides.',
+  },
+  {
     img: 'screenshots/06-templates-smart-gen.png',
     caption: 'Use the AI-Free Smart Dashboard Generator or 15 industry templates to auto-build executive dashboards in one click.',
   },

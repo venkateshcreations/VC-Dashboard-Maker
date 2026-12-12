@@ -127,6 +127,39 @@ await clickNav('Create Dashboard');
 await sleep(800);
 await capture('02-dashboard-designer.png');
 
+// Capture 00-hero-showcase.png in Focus Canvas + Fit Zoom for a stunning, spacious hero shot
+await evalJs(`(() => {
+  const focusBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent && b.textContent.includes('Focus Canvas'));
+  if (focusBtn) focusBtn.click();
+})()`);
+await sleep(500);
+await evalJs(`(() => {
+  const fitBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent && b.textContent.trim() === 'Fit');
+  if (fitBtn) fitBtn.click();
+})()`);
+await sleep(700);
+await capture('00-hero-showcase.png');
+// Exit Focus Canvas
+await evalJs(`(() => {
+  const exitBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent && b.textContent.includes('Exit Focus'));
+  if (exitBtn) exitBtn.click();
+})()`);
+await sleep(500);
+
+// Capture 08-floating-panels.png with both Widget Library & Control Panel undocked/floating
+await evalJs(`(() => {
+  const btns = Array.from(document.querySelectorAll('button[title="Undock & Float Panel"]'));
+  btns.forEach(b => b.click());
+})()`);
+await sleep(700);
+await capture('08-floating-panels.png');
+// Dock them back before continuing
+await evalJs(`(() => {
+  const btns = Array.from(document.querySelectorAll('button[title="Dock panel back to sidebar"]'));
+  btns.forEach(b => b.click());
+})()`);
+await sleep(500);
+
 await evalJs(`(() => {
   const divs = Array.from(document.querySelectorAll('div'));
   const tab = divs.find(el => el.textContent && el.textContent.trim() === 'Geographic Analytics');
