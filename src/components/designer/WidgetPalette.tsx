@@ -161,11 +161,8 @@ export const WidgetPalette: React.FC<WidgetPaletteProps> = ({ onAddWidget }) => 
   const q = search.trim().toLowerCase();
 
   return (
-    <div className="w-60 shrink-0 bg-slate-950 border-r border-slate-800/80 flex flex-col select-none">
-      <div className="p-3 border-b border-slate-800/80 space-y-2">
-        <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Widget Library
-        </div>
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+      <div className="p-2.5 border-b border-slate-800/80">
         <div className="relative">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" />
           <input

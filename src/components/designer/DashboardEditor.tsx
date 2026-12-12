@@ -2,6 +2,7 @@ import React from 'react';
 import { WidgetPalette } from './WidgetPalette';
 import { CanvasWorkspace } from './CanvasWorkspace';
 import { PropertiesPanel } from './PropertiesPanel';
+import { FloatingPanelWrapper } from './FloatingPanelWrapper';
 import { useAppStore } from '@/store/useAppStore';
 import { WidgetConfig, WidgetType } from '@/types';
 
@@ -12,6 +13,12 @@ export const DashboardEditor: React.FC = () => {
   const activeProjectId = useAppStore((s) => s.activeProjectId);
   const paletteOpen = useAppStore((s) => s.paletteOpen);
   const propertiesOpen = useAppStore((s) => s.propertiesOpen);
+  const paletteFloating = useAppStore((s) => s.paletteFloating);
+  const propertiesFloating = useAppStore((s) => s.propertiesFloating);
+  const togglePalette = useAppStore((s) => s.togglePalette);
+  const toggleProperties = useAppStore((s) => s.toggleProperties);
+  const setPaletteFloating = useAppStore((s) => s.setPaletteFloating);
+  const setPropertiesFloating = useAppStore((s) => s.setPropertiesFloating);
 
   const project = projects.find((p) => p.id === activeProjectId);
   const page = project?.pages.find((pg) => pg.id === project.activePageId);
@@ -49,10 +56,36 @@ export const DashboardEditor: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex min-h-0 overflow-hidden">
-      {paletteOpen && <WidgetPalette onAddWidget={handleAddFromPalette} />}
+    <div className="flex-1 flex min-h-0 overflow-hidden relative">
+      {paletteOpen && (
+        <FloatingPanelWrapper
+          title="Widget Library"
+          floating={paletteFloating}
+          onSetFloating={setPaletteFloating}
+          onClose={togglePalette}
+          defaultPos={{ x: 80, y: 96 }}
+          widthClass="w-60"
+          dockSide="left"
+        >
+          <WidgetPalette onAddWidget={handleAddFromPalette} />
+        </FloatingPanelWrapper>
+      )}
+
       <CanvasWorkspace />
-      {propertiesOpen && <PropertiesPanel />}
+
+      {propertiesOpen && (
+        <FloatingPanelWrapper
+          title="Control Panel"
+          floating={propertiesFloating}
+          onSetFloating={setPropertiesFloating}
+          onClose={toggleProperties}
+          defaultPos={{ x: Math.max(360, window.innerWidth - 310), y: 96 }}
+          widthClass="w-64"
+          dockSide="right"
+        >
+          <PropertiesPanel />
+        </FloatingPanelWrapper>
+      )}
     </div>
   );
 };

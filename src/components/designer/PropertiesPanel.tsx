@@ -69,8 +69,8 @@ export const PropertiesPanel: React.FC = () => {
   };
 
   return (
-    <div className="w-64 shrink-0 bg-slate-950 border-l border-slate-800/80 flex flex-col select-none">
-      <div className="flex border-b border-slate-800/80 text-[11px] font-medium">
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+      <div className="flex border-b border-slate-800/80 text-[11px] font-medium shrink-0">
         {[
           { id: 'data' as PropTab, label: 'Data', icon: Database },
           { id: 'style' as PropTab, label: 'Style', icon: Paintbrush },

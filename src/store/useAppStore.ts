@@ -270,6 +270,8 @@ interface AppState {
   sidebarCollapsed: boolean;
   paletteOpen: boolean;
   propertiesOpen: boolean;
+  paletteFloating: boolean;
+  propertiesFloating: boolean;
   showRulers: boolean;
 
   setActiveNav: (nav: NavSection) => void;
@@ -279,6 +281,8 @@ interface AppState {
   toggleSidebar: () => void;
   togglePalette: () => void;
   toggleProperties: () => void;
+  setPaletteFloating: (floating: boolean) => void;
+  setPropertiesFloating: (floating: boolean) => void;
   toggleRulers: () => void;
   setFocusCanvas: (focus: boolean) => void;
 
@@ -374,6 +378,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   sidebarCollapsed: false,
   paletteOpen: true,
   propertiesOpen: true,
+  paletteFloating: false,
+  propertiesFloating: false,
   showRulers: true,
 
   setActiveNav: (activeNav) =>
@@ -387,6 +393,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
   togglePalette: () => set((s) => ({ paletteOpen: !s.paletteOpen })),
   toggleProperties: () => set((s) => ({ propertiesOpen: !s.propertiesOpen })),
+  setPaletteFloating: (paletteFloating) => set({ paletteFloating, paletteOpen: true }),
+  setPropertiesFloating: (propertiesFloating) => set({ propertiesFloating, propertiesOpen: true }),
   toggleRulers: () => set((s) => ({ showRulers: !s.showRulers })),
   setFocusCanvas: (focus) =>
     set({
