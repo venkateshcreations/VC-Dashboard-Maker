@@ -30,9 +30,10 @@ const WORKFLOW_STEPS = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Scroll reveal animations
+  // Scroll reveal animations (safe progressive enhancement)
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-anim');
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -42,11 +43,18 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.02, rootMargin: '0px 0px -20px 0px' }
     );
     reveals.forEach((el) => obs.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('visible'));
+    // Ensure above-the-fold elements are immediately visible
+    setTimeout(() => {
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 100) {
+          el.classList.add('visible');
+        }
+      });
+    }, 100);
   }
 
   // Interactive Walkthrough Stepper
