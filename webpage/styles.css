@@ -440,21 +440,21 @@ h1, h2, h3, h4, .font-display {
 /* Interactive Walkthrough */
 .workflow-shell {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 360px 1fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 .step-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .step-btn {
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 15px 18px;
+  border-radius: 12px;
+  padding: 12px 15px;
   color: var(--text);
   cursor: pointer;
   transition: all 0.2s;
@@ -469,29 +469,31 @@ h1, h2, h3, h4, .font-display {
 }
 .step-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--cyan);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 .step-btn h3 {
-  font-size: 15px;
-  margin: 4px 0;
+  font-size: 14px;
+  margin: 3px 0;
 }
 .step-btn p {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
+  line-height: 1.45;
 }
 .step-preview {
+  position: sticky;
+  top: 92px;
   background: var(--surface);
   border: 1px solid var(--border-hi);
   border-radius: 20px;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 .step-preview img {
   width: 100%;
