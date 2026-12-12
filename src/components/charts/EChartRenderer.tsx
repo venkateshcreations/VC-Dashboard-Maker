@@ -266,9 +266,42 @@ function buildChartOption(
   const baseTooltip = showTooltip
     ? {
         trigger: 'item' as const,
+        appendToBody: true,
+        confine: true,
         backgroundColor: theme.isDark ? '#0f172a' : '#ffffff',
         borderColor,
+        borderWidth: 1,
+        padding: [8, 12],
         textStyle: { color: textColor, fontSize: 12, fontFamily: theme.fontFamily },
+        extraCssText:
+          'max-height: 260px; overflow-y: auto; z-index: 99999; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);',
+      }
+    : { show: false };
+
+  const axisTooltip = showTooltip
+    ? {
+        ...baseTooltip,
+        trigger: 'axis' as const,
+        axisPointer: { type: 'shadow' as const },
+        formatter: (params: unknown) => {
+          const list = Array.isArray(params) ? params : [params];
+          if (list.length === 0) return '';
+          const header = String((list[0] as { axisValueLabel?: string; name?: string })?.axisValueLabel ?? (list[0] as { name?: string })?.name ?? '');
+          const nonZero = list.filter((item) => {
+            const val = (item as { value?: unknown })?.value;
+            const num = Array.isArray(val) ? Number(val[1] ?? val[0]) : Number(val);
+            return list.length <= 4 || (!Number.isNaN(num) && num !== 0);
+          });
+          const rowsToShow = nonZero.length > 0 ? nonZero : list.slice(0, 5);
+          const lines = rowsToShow.map((item) => {
+            const p = item as { marker?: string; seriesName?: string; value?: unknown };
+            const raw = Array.isArray(p.value) ? p.value[1] ?? p.value[0] : p.value;
+            const num = Number(raw);
+            const formatted = Number.isNaN(num) ? String(raw ?? '') : formatNumber(num, fmt);
+            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:3px;"><span>${p.marker || ''} ${p.seriesName || ''}</span><strong>${formatted}</strong></div>`;
+          });
+          return `<div style="font-weight:600;margin-bottom:4px;">${header}</div>${lines.join('')}`;
+        },
       }
     : { show: false };
 
@@ -300,7 +333,7 @@ function buildChartOption(
         const limitedX = widget.limit ? xCats.slice(0, widget.limit) : xCats;
         return {
           color: palette,
-          tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+          tooltip: axisTooltip,
           legend: baseLegend,
           grid: gridConfig,
           xAxis: { type: 'category', data: limitedX, ...baseAxisStyle },
@@ -325,7 +358,7 @@ function buildChartOption(
 
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        tooltip: axisTooltip,
         legend: measures.length > 1 ? baseLegend : { show: false },
         grid: gridConfig,
         xAxis: { type: 'category', data: categories, ...baseAxisStyle },
@@ -351,7 +384,7 @@ function buildChartOption(
     case 'horizontal-bar': {
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        tooltip: axisTooltip,
         legend: measures.length > 1 ? baseLegend : { show: false },
         grid: gridConfig,
         xAxis: {
@@ -380,7 +413,7 @@ function buildChartOption(
         const limitedX = widget.limit ? xCats.slice(0, widget.limit) : xCats;
         return {
           color: palette,
-          tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+          tooltip: axisTooltip,
           legend: baseLegend,
           grid: gridConfig,
           xAxis: { type: 'category', data: limitedX, ...baseAxisStyle },
@@ -403,7 +436,7 @@ function buildChartOption(
       }
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        tooltip: axisTooltip,
         legend: baseLegend,
         grid: gridConfig,
         xAxis: { type: 'category', data: categories, ...baseAxisStyle },
@@ -425,7 +458,7 @@ function buildChartOption(
       const isStacked = widget.type === 'stacked-area';
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         legend: measures.length > 1 ? baseLegend : { show: false },
         grid: gridConfig,
         xAxis: { type: 'category', boundaryGap: false, data: categories, ...baseAxisStyle },
@@ -639,7 +672,7 @@ function buildChartOption(
       });
       return {
         color: [palette[3] || '#10b981', palette[7] || '#ef4444'],
-        tooltip: { ...baseTooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
+        tooltip: axisTooltip,
         grid: gridConfig,
         xAxis: { type: 'category', data: categories, ...baseAxisStyle },
         yAxis: { type: 'value', ...baseAxisStyle },
@@ -899,7 +932,7 @@ function buildChartOption(
       });
 
       return {
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         grid: gridConfig,
         xAxis: { type: 'category', data: categories, ...baseAxisStyle },
         yAxis: { type: 'value', scale: true, ...baseAxisStyle },
@@ -945,7 +978,7 @@ function buildChartOption(
 
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         grid: gridConfig,
         xAxis: { type: 'category', data: labels, ...baseAxisStyle },
         yAxis: { type: 'value', name: 'Frequency', ...baseAxisStyle },
@@ -983,7 +1016,7 @@ function buildChartOption(
       });
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         legend: baseLegend,
         grid: gridConfig,
         xAxis: { type: 'category', data: sorted.map((g) => g.category), ...baseAxisStyle },
@@ -1252,7 +1285,7 @@ function buildChartOption(
       if (widget.type === 'trend') {
         return {
           color: palette,
-          tooltip: { ...baseTooltip, trigger: 'axis' },
+          tooltip: axisTooltip,
           legend: baseLegend,
           grid: gridConfig,
           xAxis: { type: 'category', data: categories, ...baseAxisStyle },
@@ -1289,7 +1322,7 @@ function buildChartOption(
 
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         legend: baseLegend,
         grid: gridConfig,
         xAxis: { type: 'category', data: allCats, ...baseAxisStyle },
@@ -1310,7 +1343,7 @@ function buildChartOption(
     default:
       return {
         color: palette,
-        tooltip: { ...baseTooltip, trigger: 'axis' },
+        tooltip: axisTooltip,
         grid: gridConfig,
         xAxis: { type: 'category', data: categories, ...baseAxisStyle },
         yAxis: { type: 'value', ...baseAxisStyle },

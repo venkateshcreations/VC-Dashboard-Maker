@@ -50,7 +50,11 @@ export const SidebarNav: React.FC = () => {
       } shrink-0 bg-slate-950 border-r border-slate-800/80 flex flex-col justify-between select-none transition-all duration-200`}
     >
       <div>
-        <div className="h-14 px-2.5 flex items-center justify-between gap-2 border-b border-slate-800/80">
+        <div
+          className={`${
+            sidebarCollapsed ? 'py-2.5 flex flex-col items-center gap-2' : 'h-14 px-2.5 flex items-center justify-between gap-2'
+          } border-b border-slate-800/80`}
+        >
           <div className="flex items-center gap-2.5 min-w-0">
             <LogoMark size={28} className="shrink-0" />
             {!sidebarCollapsed && (
@@ -62,7 +66,7 @@ export const SidebarNav: React.FC = () => {
           </div>
           <button
             onClick={toggleSidebar}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-900 shrink-0"
+            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-900 shrink-0"
             title={sidebarCollapsed ? 'Expand Navigation' : 'Collapse Navigation'}
           >
             {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}

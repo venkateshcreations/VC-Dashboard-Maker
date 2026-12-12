@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Pause, Play, FilterX, Scan } from 'lucide-react';
 import { useAppStore, getAllThemes } from '@/store/useAppStore';
 import { getThemeById } from '@/services/themes';
 import { WidgetRenderer } from './WidgetRenderer';
@@ -12,10 +12,19 @@ export const PresentationMode: React.FC = () => {
   const switchPage = useAppStore((s) => s.switchPage);
   const datasets = useAppStore((s) => s.datasets);
   const globalFilters = useAppStore((s) => s.globalFilters);
+  const clearAllFilters = useAppStore((s) => s.clearAllFilters);
   const customThemes = useAppStore((s) => s.customThemes);
   const settings = useAppStore((s) => s.settings);
 
   const [autoRotate, setAutoRotate] = useState(false);
+  const [fitToScreen, setFitToScreen] = useState(true);
+  const [winSize, setWinSize] = useState({ w: window.innerWidth, h: window.innerHeight });
+
+  useEffect(() => {
+    const onResize = () => setWinSize({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const project = projects.find((p) => p.id === activeProjectId);
   const pageIdx = project ? project.pages.findIndex((pg) => pg.id === project.activePageId) : 0;
@@ -56,6 +65,9 @@ export const PresentationMode: React.FC = () => {
 
   const pageW = page.width ?? project.canvasWidth;
   const pageH = page.height ?? project.canvasHeight;
+  const scale = fitToScreen
+    ? Math.min(1, Math.max(0.45, (winSize.w - 48) / pageW), Math.max(0.45, (winSize.h - 90) / pageH))
+    : 1;
 
   return (
     <div
@@ -76,6 +88,23 @@ export const PresentationMode: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          {globalFilters.length > 0 && (
+            <button
+              onClick={clearAllFilters}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs transition"
+            >
+              <FilterX className="w-3.5 h-3.5" />
+              <span>Reset Filters ({globalFilters.length})</span>
+            </button>
+          )}
+          <button
+            onClick={() => setFitToScreen(!fitToScreen)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition"
+            title="Toggle Fit-to-Screen / 100%"
+          >
+            <Scan className="w-3.5 h-3.5" />
+            <span>{fitToScreen ? `Fit (${Math.round(scale * 100)}%)` : '100%'}</span>
+          </button>
           {project.pages.length > 1 && (
             <>
               <button
@@ -116,11 +145,22 @@ export const PresentationMode: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-6 flex justify-center">
+      <div className="flex-1 overflow-auto p-4 flex justify-center items-start">
         <div
-          className="relative"
-          style={{ width: pageW, height: pageH }}
+          style={{
+            width: pageW * scale,
+            height: pageH * scale,
+          }}
         >
+          <div
+            className="relative"
+            style={{
+              width: pageW,
+              height: pageH,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+          >
           {page.widgets.map((w) => (
             <div
               key={w.id}
@@ -152,6 +192,7 @@ export const PresentationMode: React.FC = () => {
               </div>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </div>
